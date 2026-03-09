@@ -1,0 +1,19 @@
+{
+  "name": "spotify-widget",
+  "version": "1.0.0",
+  "description": "A spotify widget",
+  "license": "MIT",
+  "author": "Andres Zaidan",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "electron": "^40.8.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1"
+  }
+}

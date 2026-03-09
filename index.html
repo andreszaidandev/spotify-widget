@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spotify Widget</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <main class="app">
+      <header class="window-row">
+        <div class="window-left">
+          <button
+            id="menuBtn"
+            class="pixel-btn btn-menu"
+            aria-label="Open playlist menu"
+          ></button>
+        </div>
+        <div class="top-right">
+          <button
+            id="pinBtn"
+            class="pixel-btn btn-pin"
+            aria-label="Pin window on top"
+            type="button"
+          ></button>
+          <button
+            id="minimizeBtn"
+            class="pixel-btn btn-minimize"
+            aria-label="Minimize window"
+          ></button>
+          <button
+            id="quitBtn"
+            class="pixel-btn btn-quit"
+            aria-label="Quit application"
+          ></button>
+        </div>
+      </header>
+
+      <section id="connectScreen" class="screen connect-screen active">
+        <img src="./assets/spotify.png" alt="Spotify logo" class="spotify-logo" />
+        <button id="connectBtn" class="connect-btn" type="button">CONNECT</button>
+        <p id="connectStatus" class="status-line"></p>
+      </section>
+
+      <section id="playerScreen" class="screen player-screen">
+        <canvas
+          id="albumCanvas"
+          class="album-canvas"
+          width="128"
+          height="128"
+        ></canvas>
+
+        <div class="track-meta">
+          <p id="songName" class="track-title">
+            <span class="track-text-inner">Not Playing</span>
+          </p>
+          <p id="songArtist" class="track-artist">
+            <span class="track-text-inner"></span>
+          </p>
+        </div>
+
+        <div class="transport">
+          <button
+            id="prevBtn"
+            class="pixel-btn btn-prev"
+            aria-label="Previous track"
+            type="button"
+          ></button>
+          <button
+            id="playPauseBtn"
+            class="pixel-btn btn-playpause"
+            aria-label="Play"
+            type="button"
+          ></button>
+          <button
+            id="nextBtn"
+            class="pixel-btn btn-next"
+            aria-label="Next track"
+            type="button"
+          ></button>
+        </div>
+
+        <p id="playerStatus" class="status-line"></p>
+      </section>
+
+      <aside id="menuOverlay" class="menu-overlay hidden">
+        <div class="menu-header">
+          <span>MENU</span>
+          <button id="menuCloseBtn" class="menu-close-btn" type="button">
+            CLOSE
+          </button>
+        </div>
+
+        <div class="menu-block">
+          <p class="menu-title">LIKED SONGS</p>
+          <button id="likedSongsBtn" class="liked-songs-btn" type="button">
+            PLAY LIKED SONGS
+          </button>
+        </div>
+
+        <div class="menu-block">
+          <p class="menu-title">PLAYLISTS</p>
+          <div class="playlist-dropdown">
+            <button id="playlistToggleBtn" class="playlist-toggle-btn" type="button">
+              Select playlist
+            </button>
+            <div id="playlistOptions" class="playlist-options hidden"></div>
+          </div>
+        </div>
+
+        <div class="menu-block">
+          <p class="menu-title">SEARCH</p>
+          <div class="search-row">
+            <input
+              id="trackSearchInput"
+              class="search-input"
+              type="text"
+              placeholder="Song name"
+            />
+            <button id="trackSearchBtn" class="search-btn" type="button">GO</button>
+          </div>
+          <div id="searchResults" class="menu-list"></div>
+        </div>
+
+        <p id="menuStatus" class="status-line"></p>
+
+        <div class="menu-footer">
+          <img
+            id="menuUserAvatar"
+            class="menu-user-avatar"
+            alt="Spotify user avatar"
+          />
+          <p id="menuUserName" class="menu-user-name">Not connected</p>
+          <button id="logoutBtn" class="menu-logout-btn" type="button">
+            LOG OUT
+          </button>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="./src/renderer/app.js"></script>
+  </body>
+</html>
